@@ -1,12 +1,12 @@
 import * as assert from "node:assert";
 
 import StorageAdapterStub from "./StorageAdapterStub.js";
-import type { WithdrawalApprovalStreamType } from "../eventstore/withdrawal-approval-stream/withdrawalApprovalStreamFactory.js";
-import WithdrawalApprovalStreamFactory from "../eventstore/withdrawal-approval-stream/withdrawalApprovalStreamFactory.js";
-import { ApproveWithdrawal } from "../eventstore/withdrawal-approval-stream/commands/ApproveWithdrawal.js";
-import { handleApproveWithdrawal } from "../eventstore/withdrawal-approval-stream/commands/commandHandler.js";
-import type { FundsWithdrawalApproved } from "../eventstore/withdrawal-approval-stream/events/FundsWithdrawalApproved.js";
-import type { FundsWithdrawalDeclined } from "../eventstore/withdrawal-approval-stream/events/FundsWithdrawalDeclined.js";
+import type { WithdrawalApprovalStreamType } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/withdrawalApprovalStreamFactory.js";
+import WithdrawalApprovalStreamFactory from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/withdrawalApprovalStreamFactory.js";
+import { ApproveWithdrawal } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/commands/ApproveWithdrawal.js";
+import { handleApproveWithdrawal } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/commands/commandHandler.js";
+import type { FundsWithdrawalApproved } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/events/FundsWithdrawalApproved.js";
+import type { FundsWithdrawalDeclined } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/events/FundsWithdrawalDeclined.js";
 import { EvDbEventStoreBuilder } from "@eventualize/core/EvDbEventStore";
 
 export enum EVENT_STORE_TYPE {

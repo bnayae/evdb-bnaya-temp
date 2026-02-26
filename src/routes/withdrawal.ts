@@ -1,8 +1,8 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
-import { ApproveWithdrawal } from "../eventstore/withdrawal-approval-stream/commands/ApproveWithdrawal.js";
-import { handleApproveWithdrawal } from "../eventstore/withdrawal-approval-stream/commands/commandHandler.js";
-import type { WithdrawalApprovalStreamType } from "../eventstore/withdrawal-approval-stream/withdrawalApprovalStreamFactory.js";
+import { ApproveWithdrawal } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/commands/ApproveWithdrawal.js";
+import { handleApproveWithdrawal } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/commands/commandHandler.js";
+import type { WithdrawalApprovalStreamType } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/withdrawalApprovalStreamFactory.js";
 
 type EventStore = {
   getStream(streamType: string, streamId: string): Promise<WithdrawalApprovalStreamType>;
@@ -33,7 +33,7 @@ export function createWithdrawalRouter(eventStore: EventStore): Router {
 
       const stream = await eventStore.getStream("WithdrawalApprovalStream", account);
 
-      const command = new ApproveWithdrawal({
+      const command: ApproveWithdrawal = {
         account,
         amount,
         approvalDate: approvalDate ? new Date(approvalDate) : new Date(),
@@ -44,7 +44,7 @@ export function createWithdrawalRouter(eventStore: EventStore): Router {
         transactionId: transactionId ?? crypto.randomUUID(),
         transactionTime: transactionTime ? new Date(transactionTime) : new Date(),
         currentBalance,
-      });
+      };
 
       handleApproveWithdrawal(stream, command);
 

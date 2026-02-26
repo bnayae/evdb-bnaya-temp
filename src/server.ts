@@ -3,7 +3,7 @@ import swaggerUi from "swagger-ui-express";
 import { EvDbEventStoreBuilder } from "@eventualize/core/EvDbEventStore";
 import { EvDbPrismaStorageAdapter } from "@eventualize/relational-storage-adapter/EvDbPrismaStorageAdapter";
 import EvDbPostgresPrismaClientFactory from "@eventualize/postgres-storage-adapter/EvDbPostgresPrismaClientFactory";
-import WithdrawalApprovalStreamFactory from "./eventstore/withdrawal-approval-stream/withdrawalApprovalStreamFactory.js";
+import WithdrawalApprovalStreamFactory from "./eventstore/withdrawal-approval-FLOW (NOT STREAM)/withdrawalApprovalStreamFactory.js";
 import { createWithdrawalRouter } from "./routes/withdrawal.js";
 import { swaggerDocument } from "./swagger.js";
 

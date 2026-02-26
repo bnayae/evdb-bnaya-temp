@@ -18,7 +18,7 @@ export const handleApproveWithdrawal: CommandHandler<
 > = (stream, command) => {
   if (hasInsufficientEffectiveFunds(command)) {
     stream.appendEventFundsWithdrawalDeclined(
-      new FundsWithdrawalDeclined({
+      {
         account: command.account,
         session: command.session,
         currency: command.currency,
@@ -28,11 +28,11 @@ export const handleApproveWithdrawal: CommandHandler<
         source: command.source,
         transactionId: command.transactionId,
         declinedDate: new Date(),
-      }),
+      }
     );
   } else {
     stream.appendEventFundsWithdrawalApproved(
-      new FundsWithdrawalApproved({
+      {
         account: command.account,
         amount: command.amount,
         approvalDate: command.approvalDate,
@@ -41,7 +41,7 @@ export const handleApproveWithdrawal: CommandHandler<
         source: command.source,
         payer: command.payer,
         transactionId: command.transactionId,
-      }),
+      }
     );
   }
 };

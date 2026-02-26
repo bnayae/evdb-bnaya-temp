@@ -1,15 +1,15 @@
+import { StreamFactoryBuilder } from "@eventualize/core/factories/StreamFactoryBuilder";
 import { FundsWithdrawalApproved } from "./events/FundsWithdrawalApproved.js";
 import { FundsWithdrawalDeclined } from "./events/FundsWithdrawalDeclined.js";
-import { StreamFactoryBuilder } from "@eventualize/core/EvDbStreamFactory";
 import { withdrawalApprovedMessages } from "./messages/approvedMessages.js";
 import { withdrawalDeclinedMessages } from "./messages/declinedMessages.js";
-import { WithdrawalsInProcessViewState } from "./views/WithdrawalsInProcessViewState.js";
+import { WithdrawalsInProcessViewDefaultState, WithdrawalsInProcessViewState } from "./views/WithdrawalsInProcessViewState.js";
 import { withdrawalsInProcessViewHandlers } from "./views/withdrawalsInProcessViewHandlers.js";
 
 const WithdrawalApprovalStreamFactory = new StreamFactoryBuilder("WithdrawalApprovalStream")
   .withEventType(FundsWithdrawalApproved, withdrawalApprovedMessages)
   .withEventType(FundsWithdrawalDeclined, withdrawalDeclinedMessages)
-  .withView("WithdrawalsInProcess", WithdrawalsInProcessViewState, withdrawalsInProcessViewHandlers)
+  .withView("WithdrawalsInProcess", WithdrawalsInProcessViewDefaultState, withdrawalsInProcessViewHandlers)
   .build();
 
 export default WithdrawalApprovalStreamFactory;

@@ -1,11 +1,11 @@
 import * as assert from "node:assert";
 import { test, describe } from "node:test";
 import Steps from "./steps.js";
-import { ApproveWithdrawal } from "../eventstore/withdrawal-approval-stream/commands/ApproveWithdrawal.js";
-import { handleApproveWithdrawal } from "../eventstore/withdrawal-approval-stream/commands/commandHandler.js";
-import type { WithdrawalApprovalStreamType } from "../eventstore/withdrawal-approval-stream/withdrawalApprovalStreamFactory.js";
-import type { FundsWithdrawalApproved } from "../eventstore/withdrawal-approval-stream/events/FundsWithdrawalApproved.js";
-import type { FundsWithdrawalDeclined } from "../eventstore/withdrawal-approval-stream/events/FundsWithdrawalDeclined.js";
+import { ApproveWithdrawal } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/commands/ApproveWithdrawal.js";
+import { handleApproveWithdrawal } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/commands/commandHandler.js";
+import type { WithdrawalApprovalStreamType } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/withdrawalApprovalStreamFactory.js";
+import type { FundsWithdrawalApproved } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/events/FundsWithdrawalApproved.js";
+import type { FundsWithdrawalDeclined } from "../eventstore/withdrawal-approval-FLOW (NOT STREAM)/events/FundsWithdrawalDeclined.js";
 
 interface TestContext {
   eventStore: ReturnType<typeof Steps.createEventStore>;
